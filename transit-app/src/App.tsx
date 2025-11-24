@@ -16,6 +16,7 @@ function App() {
     refreshData,
     totalStations,
     loadedStations,
+    lastRefreshed,
   } = useTransitApp();
   const { t } = useLanguage();
 
@@ -83,6 +84,11 @@ function App() {
           <div className="bg-white/90 backdrop-blur-sm rounded-lg px-3 py-2 shadow-sm border border-neutral-200">
             <p className="text-xs text-neutral-600">
               {loadedStations}/{totalStations} {t('stationsLoaded')}
+              {lastRefreshed && (
+                <span className="ml-2 pl-2 border-l border-neutral-300">
+                  {t('lastUpdated')}: {lastRefreshed.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                </span>
+              )}
             </p>
           </div>
         </div>

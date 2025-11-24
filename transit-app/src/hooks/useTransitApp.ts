@@ -17,22 +17,25 @@ interface UseTransitAppReturn {
   stations: StationData[];
   isLoading: boolean;
   isRefreshing: boolean;
-  
+
   // 操作
   addStation: (stationId: string) => Promise<boolean>;
   removeStation: (stationId: string) => void;
   refreshData: () => Promise<void>;
-  
+
   // 统计数据
   totalStations: number;
   loadedStations: number;
   hasErrors: boolean;
+  lastRefreshed: Date | null;
 }
 
 export function useTransitApp(): UseTransitAppReturn {
   const [stations, setStations] = useState<StationData[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
+
+  const [lastRefreshed, setLastRefreshed] = useState<Date | null>(null);
 
   // 初始化时加载存储的站点
   useEffect(() => {
@@ -49,6 +52,8 @@ export function useTransitApp(): UseTransitAppReturn {
     setStations(initialStations);
     setIsLoading(false);
   }, []);
+
+
 
   // 添加站点
   const addStation = useCallback(async (stationId: string): Promise<boolean> => {
@@ -73,27 +78,28 @@ export function useTransitApp(): UseTransitAppReturn {
     try {
       const results = await fetchMultipleStationPredictions([stationId]);
       const result = results.get(stationId);
-      
-      setStations(prev => prev.map(station => 
-        station.stationId === stationId 
-          ? { 
-              ...station, 
-              data: result || null, 
-              loading: false, 
-              lastUpdated: new Date(),
-              error: result ? null : '未找到该站点的数据'
-            }
+
+      setStations(prev => prev.map(station =>
+        station.stationId === stationId
+          ? {
+            ...station,
+            data: result || null,
+            loading: false,
+            lastUpdated: new Date(),
+            error: result ? null : '未找到该站点的数据'
+          }
           : station
       ));
 
+      setLastRefreshed(new Date());
       return true;
     } catch (error) {
-      const errorMessage = error instanceof MetlinkAPIError 
-        ? error.message 
+      const errorMessage = error instanceof MetlinkAPIError
+        ? error.message
         : '获取数据失败';
 
-      setStations(prev => prev.map(station => 
-        station.stationId === stationId 
+      setStations(prev => prev.map(station =>
+        station.stationId === stationId
           ? { ...station, loading: false, error: errorMessage }
           : station
       ));
@@ -113,18 +119,18 @@ export function useTransitApp(): UseTransitAppReturn {
     if (stations.length === 0) return;
 
     setIsRefreshing(true);
-    
+
     // 标记所有站点为加载中
-    setStations(prev => prev.map(station => ({ 
-      ...station, 
-      loading: true, 
-      error: null 
+    setStations(prev => prev.map(station => ({
+      ...station,
+      loading: true,
+      error: null
     })));
 
     try {
       const stationIds = stations.map(station => station.stationId);
       const results = await fetchMultipleStationPredictions(stationIds);
-      
+
       setStations(prev => prev.map(station => {
         const result = results.get(station.stationId);
         return {
@@ -135,6 +141,7 @@ export function useTransitApp(): UseTransitAppReturn {
           error: result ? null : '未找到该站点的数据',
         };
       }));
+      setLastRefreshed(new Date());
     } catch (error) {
       console.error('刷新数据失败:', error);
       // 如果整体刷新失败，保持现有状态
@@ -142,6 +149,18 @@ export function useTransitApp(): UseTransitAppReturn {
       setIsRefreshing(false);
     }
   }, [stations]);
+
+  // 自动刷新逻辑
+  useEffect(() => {
+    // 每5分钟自动刷新 (300000ms)
+    const intervalId = setInterval(() => {
+      if (stations.length > 0 && !isLoading && !isRefreshing) {
+        refreshData();
+      }
+    }, 300000);
+
+    return () => clearInterval(intervalId);
+  }, [stations.length, isLoading, isRefreshing, refreshData]);
 
   // 统计数据
   const totalStations = stations.length;
@@ -158,5 +177,6 @@ export function useTransitApp(): UseTransitAppReturn {
     totalStations,
     loadedStations,
     hasErrors,
+    lastRefreshed,
   };
 }

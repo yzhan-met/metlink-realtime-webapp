@@ -45,6 +45,7 @@ const translations = {
         adjustFilters: '尝试调整过滤器设置',
         operator: '运营商',
         wheelchairAccessible: '轮椅无障碍',
+        lastUpdated: '最后更新',
     },
     en: {
         appTitle: 'Wellington Transit',
@@ -82,13 +83,14 @@ const translations = {
         adjustFilters: 'Try adjusting filter settings',
         operator: 'Operator',
         wheelchairAccessible: 'Wheelchair Accessible',
+        lastUpdated: 'Last updated',
     },
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-    const [language, setLanguage] = useState<Language>('zh');
+    const [language, setLanguage] = useState<Language>('en');
 
     const toggleLanguage = () => {
         setLanguage((prev) => (prev === 'zh' ? 'en' : 'zh'));
