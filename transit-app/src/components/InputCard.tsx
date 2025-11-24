@@ -2,8 +2,10 @@ import { useState } from 'react';
 import { Plus } from 'lucide-react';
 import { InputCardProps } from '../types';
 import { storageManager } from '../utils/storage';
+import { useLanguage } from '../context/LanguageContext';
 
 export function InputCard({ onAddStation, isLoading = false }: InputCardProps) {
+  const { t } = useLanguage();
   const [inputValue, setInputValue] = useState('');
   const [error, setError] = useState<string | null>(null);
 
@@ -14,13 +16,13 @@ export function InputCard({ onAddStation, isLoading = false }: InputCardProps) {
     // 验证输入
     const validation = storageManager.validateStationId(inputValue);
     if (!validation.isValid) {
-      setError(validation.error || '输入无效');
+      setError(validation.error || t('inputErrorInvalid'));
       return;
     }
 
     // 检查是否已存在
     if (storageManager.isStationStored(inputValue.trim())) {
-      setError('该站点已经添加过了');
+      setError(t('inputErrorExists'));
       return;
     }
 
@@ -31,7 +33,7 @@ export function InputCard({ onAddStation, isLoading = false }: InputCardProps) {
         setError(null);
       }
     } catch (error) {
-      setError('添加站点失败，请稍后重试');
+      setError(t('inputErrorFailed'));
     }
   };
 
@@ -52,7 +54,7 @@ export function InputCard({ onAddStation, isLoading = false }: InputCardProps) {
               type="text"
               value={inputValue}
               onChange={handleInputChange}
-              placeholder="输入站点ID (如 8002, PETO)"
+              placeholder={t('inputPlaceholder')}
               disabled={isLoading}
               className={`
                 w-full h-12 px-4 py-3
@@ -70,7 +72,7 @@ export function InputCard({ onAddStation, isLoading = false }: InputCardProps) {
               aria-describedby={error ? 'station-input-error' : undefined}
             />
             {error && (
-              <p 
+              <p
                 id="station-input-error"
                 className="mt-2 text-sm text-error-600"
                 role="alert"
@@ -93,7 +95,7 @@ export function InputCard({ onAddStation, isLoading = false }: InputCardProps) {
               flex items-center justify-center gap-2
               min-w-[80px]
               ${isLoading || !inputValue.trim()
-                ? 'opacity-50 cursor-not-allowed bg-neutral-200' 
+                ? 'opacity-50 cursor-not-allowed bg-neutral-200'
                 : 'hover:-translate-y-0.5 active:translate-y-0 shadow-sm hover:shadow-md'
               }
             `}
@@ -103,7 +105,7 @@ export function InputCard({ onAddStation, isLoading = false }: InputCardProps) {
             ) : (
               <>
                 <Plus className="w-5 h-5" />
-                <span>添加</span>
+                <span>{t('add')}</span>
               </>
             )}
           </button>

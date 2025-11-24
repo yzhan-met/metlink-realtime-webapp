@@ -1,7 +1,10 @@
-import { RefreshCw } from 'lucide-react';
+import { RefreshCw, Languages } from 'lucide-react';
 import { HeaderProps } from '../types';
+import { useLanguage } from '../context/LanguageContext';
 
 export function Header({ onRefresh, isLoading = false }: HeaderProps) {
+  const { t, toggleLanguage, language } = useLanguage();
+
   return (
     <header className="sticky top-0 z-50 bg-background-card/80 backdrop-blur-md border-b border-neutral-200/50">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -25,33 +28,52 @@ export function Header({ onRefresh, isLoading = false }: HeaderProps) {
               </svg>
             </div>
             <h1 className="text-xl sm:text-2xl font-semibold text-neutral-900">
-              惠灵顿公交
+              {t('appTitle')}
             </h1>
           </div>
 
-          {/* 刷新按钮 */}
-          <button
-            onClick={onRefresh}
-            disabled={isLoading}
-            className={`
-              relative flex items-center justify-center
-              w-10 h-10 sm:w-10 sm:h-10
-              rounded-xl
-              transition-all duration-normal
-              ${isLoading 
-                ? 'bg-primary-50 cursor-not-allowed' 
-                : 'bg-transparent hover:bg-primary-50 active:scale-95'
-              }
-            `}
-            aria-label={isLoading ? '刷新中...' : '刷新数据'}
-          >
-            <RefreshCw 
+          <div className="flex items-center gap-2">
+            {/* 语言切换按钮 */}
+            <button
+              onClick={toggleLanguage}
+              className="
+                relative flex items-center justify-center
+                w-10 h-10 sm:w-10 sm:h-10
+                rounded-xl
+                transition-all duration-normal
+                bg-transparent hover:bg-primary-50 active:scale-95
+              "
+              aria-label={language === 'zh' ? 'Switch to English' : '切换到中文'}
+              title={language === 'zh' ? 'Switch to English' : '切换到中文'}
+            >
+              <Languages className="w-5 h-5 text-neutral-600 hover:text-primary-500 transition-colors" />
+            </button>
+
+            {/* 刷新按钮 */}
+            <button
+              onClick={onRefresh}
+              disabled={isLoading}
               className={`
-                w-5 h-5 text-primary-500
-                ${isLoading ? 'animate-spin' : 'hover:rotate-180 transition-transform duration-normal'}
+                relative flex items-center justify-center
+                w-10 h-10 sm:w-10 sm:h-10
+                rounded-xl
+                transition-all duration-normal
+                ${isLoading
+                  ? 'bg-primary-50 cursor-not-allowed'
+                  : 'bg-transparent hover:bg-primary-50 active:scale-95'
+                }
               `}
-            />
-          </button>
+              aria-label={isLoading ? t('refreshing') : t('refresh')}
+              title={t('refresh')}
+            >
+              <RefreshCw
+                className={`
+                  w-5 h-5 text-primary-500
+                  ${isLoading ? 'animate-spin' : 'hover:rotate-180 transition-transform duration-normal'}
+                `}
+              />
+            </button>
+          </div>
         </div>
       </div>
     </header>

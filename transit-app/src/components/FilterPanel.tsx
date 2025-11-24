@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect } from 'react';
 import { Filter, X, ChevronDown } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import { Departure } from '../types';
 
 interface FilterPanelProps {
@@ -8,6 +9,7 @@ interface FilterPanelProps {
 }
 
 export function FilterPanel({ departures, onFilterChange }: FilterPanelProps) {
+  const { t } = useLanguage();
   const [isExpanded, setIsExpanded] = useState(false);
   const [selectedDirections, setSelectedDirections] = useState<Set<string>>(new Set());
   const [selectedRoutes, setSelectedRoutes] = useState<Set<string>>(new Set());
@@ -81,7 +83,7 @@ export function FilterPanel({ departures, onFilterChange }: FilterPanelProps) {
           aria-controls="filter-panel"
         >
           <Filter className="w-4 h-4" />
-          <span>过滤班次</span>
+          <span>{t('filterDepartures')}</span>
           {hasActiveFilters && (
             <span className="px-2 py-0.5 text-xs bg-primary-100 text-primary-700 rounded-full">
               {(selectedDirections.size + selectedRoutes.size)}
@@ -96,7 +98,7 @@ export function FilterPanel({ departures, onFilterChange }: FilterPanelProps) {
             className="flex items-center gap-1 text-xs text-neutral-500 hover:text-neutral-700 transition-colors duration-normal"
           >
             <X className="w-3 h-3" />
-            清除过滤器
+            {t('clearFilters')}
           </button>
         )}
       </div>
@@ -106,7 +108,7 @@ export function FilterPanel({ departures, onFilterChange }: FilterPanelProps) {
         <div id="filter-panel" className="mt-4 p-4 bg-neutral-50 rounded-xl space-y-4">
           {/* 方向过滤 */}
           <div>
-            <h4 className="text-sm font-medium text-neutral-900 mb-3">方向</h4>
+            <h4 className="text-sm font-medium text-neutral-900 mb-3">{t('direction')}</h4>
             <div className="flex gap-2">
               {['inbound', 'outbound'].map(direction => (
                 <button
@@ -120,7 +122,7 @@ export function FilterPanel({ departures, onFilterChange }: FilterPanelProps) {
                     }
                   `}
                 >
-                  {direction === 'inbound' ? '进城' : '出城'}
+                  {direction === 'inbound' ? t('inbound') : t('outbound')}
                 </button>
               ))}
             </div>
@@ -128,7 +130,7 @@ export function FilterPanel({ departures, onFilterChange }: FilterPanelProps) {
 
           {/* 线路号过滤 */}
           <div>
-            <h4 className="text-sm font-medium text-neutral-900 mb-3">线路号</h4>
+            <h4 className="text-sm font-medium text-neutral-900 mb-3">{t('route')}</h4>
             <div className="flex flex-wrap gap-2">
               {availableRoutes.map(route => (
                 <button
@@ -147,7 +149,7 @@ export function FilterPanel({ departures, onFilterChange }: FilterPanelProps) {
               ))}
             </div>
             {availableRoutes.length === 0 && (
-              <p className="text-sm text-neutral-500">暂无可用线路</p>
+              <p className="text-sm text-neutral-500">{t('noAvailableRoutes')}</p>
             )}
           </div>
         </div>

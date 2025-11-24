@@ -1,4 +1,5 @@
 import { useTransitApp } from './hooks/useTransitApp';
+import { useLanguage } from './context/LanguageContext';
 import { Header } from './components/Header';
 import { InputCard } from './components/InputCard';
 import { StationCard } from './components/StationCard';
@@ -16,6 +17,7 @@ function App() {
     totalStations,
     loadedStations,
   } = useTransitApp();
+  const { t } = useLanguage();
 
   const handleRefresh = async () => {
     if (totalStations > 0) {
@@ -30,7 +32,7 @@ function App() {
   return (
     <div className="min-h-screen bg-background-page font-primary">
       {/* 顶部导航栏 */}
-      <Header 
+      <Header
         onRefresh={handleRefresh}
         isLoading={isRefreshing}
       />
@@ -39,7 +41,7 @@ function App() {
       <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-6 lg:py-8">
         {/* 添加站点区域 */}
         <div className="mb-8 sm:mb-6 lg:mb-8">
-          <InputCard 
+          <InputCard
             onAddStation={handleAddStation}
             isLoading={isLoading}
           />
@@ -80,7 +82,7 @@ function App() {
         <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 lg:bottom-8 lg:right-8">
           <div className="bg-white/90 backdrop-blur-sm rounded-lg px-3 py-2 shadow-sm border border-neutral-200">
             <p className="text-xs text-neutral-600">
-              {loadedStations}/{totalStations} 站点已加载
+              {loadedStations}/{totalStations} {t('stationsLoaded')}
             </p>
           </div>
         </div>

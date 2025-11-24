@@ -1,14 +1,16 @@
 import { Navigation, Clock, Accessibility } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import { DepartureCardProps } from '../types';
 import { parseDelayTime, formatTime } from '../services/metlinkAPI';
 
 export function DepartureCard({ departure }: DepartureCardProps) {
+  const { t } = useLanguage();
   const delayText = parseDelayTime(departure.delay);
   // 优先使用 arrival 时间，如果为空则使用 departure 时间
   const arrivalTime = formatTime(
-    departure.arrival.expected || 
-    departure.arrival.aimed || 
-    departure.departure.expected || 
+    departure.arrival.expected ||
+    departure.arrival.aimed ||
+    departure.departure.expected ||
     departure.departure.aimed
   );
   const isDelayed = departure.status === 'delayed' || departure.delay !== 'PT0S';
@@ -33,26 +35,26 @@ export function DepartureCard({ departure }: DepartureCardProps) {
               {departure.destination.name}
             </h3>
             {departure.wheelchair_accessible && (
-              <Accessibility className="w-4 h-4 text-neutral-500 flex-shrink-0" title="轮椅无障碍" />
+              <Accessibility className="w-4 h-4 text-neutral-500 flex-shrink-0" title={t('wheelchairAccessible')} />
             )}
           </div>
-          
+
           {/* 方向标识 */}
           <div className="flex items-center gap-2">
-            <span 
+            <span
               className={`
                 inline-flex items-center px-2 py-1 rounded-md text-xs font-medium
-                ${isInbound 
-                  ? 'bg-primary-100 text-primary-700' 
+                ${isInbound
+                  ? 'bg-primary-100 text-primary-700'
                   : 'bg-neutral-200 text-neutral-700'
                 }
               `}
             >
               <Navigation className="w-3 h-3 mr-1" />
-              {isInbound ? '进城' : '出城'}
+              {isInbound ? t('inbound') : t('outbound')}
             </span>
             <span className="text-xs text-neutral-500">
-              运营商: {departure.operator}
+              {t('operator')}: {departure.operator}
             </span>
           </div>
         </div>
@@ -66,7 +68,7 @@ export function DepartureCard({ departure }: DepartureCardProps) {
             text-xs font-medium
             ${isDelayed ? 'text-error-600' : 'text-success-600'}
           `}>
-            {isDelayed ? delayText : '准点'}
+            {isDelayed ? delayText : t('onTime')}
           </div>
         </div>
       </div>

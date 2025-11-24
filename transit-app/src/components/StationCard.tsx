@@ -1,29 +1,31 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { X, MapPin, AlertCircle, Clock, ChevronDown, ChevronUp } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import { StationCardProps, Departure } from '../types';
 import { DepartureCard } from './DepartureCard';
 import { FilterPanel } from './FilterPanel';
 import { isWithinHours } from '../services/metlinkAPI';
 
-export function StationCard({ 
-  stationId, 
-  stationName, 
-  departures, 
-  onRemove, 
+export function StationCard({
+  stationId,
+  stationName,
+  departures,
+  onRemove,
   isLoading = false,
-  error = null 
+  error = null
 }: StationCardProps) {
+  const { t } = useLanguage();
   const [filteredDepartures, setFilteredDepartures] = useState<Departure[]>([]);
   const [isCollapsed, setIsCollapsed] = useState(false);
-  
+
   // 过滤出有效时间范围内的班次（6小时内）
-  const validDepartures = useMemo(() => 
+  const validDepartures = useMemo(() =>
     departures.filter(departure => {
       // 优先检查 arrival 数据，如果为空则检查 departure 数据
-      const timeString = departure.arrival.aimed || 
-                        departure.arrival.expected || 
-                        departure.departure.aimed || 
-                        departure.departure.expected;
+      const timeString = departure.arrival.aimed ||
+        departure.arrival.expected ||
+        departure.departure.aimed ||
+        departure.departure.expected;
       return isWithinHours(timeString, 6);
     }), [departures]
   );
@@ -60,18 +62,18 @@ export function StationCard({
             <MapPin className="w-5 h-5 text-primary-500" />
             <div>
               <h2 className="text-xl font-semibold text-neutral-900">
-                站点 {stationId}
+                {t('station')} {stationId}
               </h2>
               {stationName && (
                 <p className="text-sm text-neutral-500">{stationName}</p>
               )}
             </div>
           </div>
-          
+
           <button
             onClick={() => onRemove(stationId)}
             className="p-2 text-neutral-500 hover:text-error-500 hover:bg-error-50 rounded-lg transition-colors duration-normal"
-            aria-label={`移除站点 ${stationId}`}
+            aria-label={`${t('removeStation')} ${stationId}`}
           >
             <X className="w-5 h-5" />
           </button>
@@ -83,7 +85,7 @@ export function StationCard({
             <AlertCircle className="w-8 h-8 text-error-500" />
             <div>
               <p className="text-sm font-medium text-neutral-900 mb-1">
-                获取数据失败
+                {t('fetchFailed')}
               </p>
               <p className="text-sm text-neutral-500">
                 {error}
@@ -107,7 +109,7 @@ export function StationCard({
               <div className="h-4 w-32 bg-neutral-200 rounded animate-pulse" />
             </div>
           </div>
-          
+
           <div className="w-5 h-5 bg-neutral-200 rounded animate-pulse" />
         </div>
 
@@ -143,20 +145,20 @@ export function StationCard({
           <MapPin className="w-5 h-5 text-primary-500" />
           <div>
             <h2 className="text-xl font-semibold text-neutral-900">
-              站点 {stationId}
+              {t('station')} {stationId}
             </h2>
             {stationName && (
               <p className="text-sm text-neutral-500">{stationName}</p>
             )}
           </div>
         </div>
-        
+
         <div className="flex items-center gap-2">
           {/* 折叠/展开按钮 */}
           <button
             onClick={() => setIsCollapsed(!isCollapsed)}
             className="p-2 text-neutral-500 hover:text-primary-500 hover:bg-primary-50 rounded-lg transition-colors duration-normal"
-            aria-label={isCollapsed ? `展开站点 ${stationId}` : `折叠站点 ${stationId}`}
+            aria-label={isCollapsed ? `${t('expandStation')} ${stationId}` : `${t('collapseStation')} ${stationId}`}
           >
             {isCollapsed ? (
               <ChevronDown className="w-5 h-5" />
@@ -164,12 +166,12 @@ export function StationCard({
               <ChevronUp className="w-5 h-5" />
             )}
           </button>
-          
+
           {/* 移除按钮 */}
           <button
             onClick={() => onRemove(stationId)}
             className="p-2 text-neutral-500 hover:text-error-500 hover:bg-error-50 rounded-lg transition-colors duration-normal"
-            aria-label={`移除站点 ${stationId}`}
+            aria-label={`${t('removeStation')} ${stationId}`}
           >
             <X className="w-5 h-5" />
           </button>
@@ -178,7 +180,7 @@ export function StationCard({
 
       {/* 过滤器面板 - 只在展开时显示 */}
       {!isCollapsed && validDepartures.length > 0 && (
-        <FilterPanel 
+        <FilterPanel
           key={`filter-${stationId}-${validDepartures.length}`}
           departures={validDepartures}
           onFilterChange={handleFilterChange}
@@ -193,10 +195,10 @@ export function StationCard({
           <div className="bg-neutral-50 rounded-xl p-4">
             <div className="flex items-center justify-between mb-3">
               <h3 className="font-medium text-neutral-700">
-                班次摘要
+                {t('summary')}
               </h3>
               <span className="text-xs text-neutral-500 bg-white px-2 py-1 rounded-full">
-                {filteredDepartures.length > 0 ? filteredDepartures.length : validDepartures.length} 班次
+                {filteredDepartures.length > 0 ? filteredDepartures.length : validDepartures.length} {t('departures')}
               </span>
             </div>
             <div className="space-y-2">
@@ -221,7 +223,7 @@ export function StationCard({
               })}
               {(filteredDepartures.length > 0 ? filteredDepartures : validDepartures).length > 3 && (
                 <div className="text-xs text-neutral-400 text-center pt-2 border-t border-neutral-200">
-                  还有 {(filteredDepartures.length > 0 ? filteredDepartures : validDepartures).length - 3} 个班次...
+                  还有 {(filteredDepartures.length > 0 ? filteredDepartures : validDepartures).length - 3} {t('moreDepartures')}
                 </div>
               )}
             </div>
@@ -241,10 +243,10 @@ export function StationCard({
                   <Clock className="w-4 h-4 text-neutral-500" />
                 </div>
                 <p className="text-sm font-medium text-neutral-700">
-                  没有匹配的班次
+                  {t('noMatchingDepartures')}
                 </p>
                 <p className="text-sm text-neutral-500">
-                  尝试调整过滤器设置
+                  {t('adjustFilters')}
                 </p>
               </div>
             </div>
@@ -258,10 +260,10 @@ export function StationCard({
               <Clock className="w-4 h-4 text-neutral-500" />
             </div>
             <p className="text-sm font-medium text-neutral-700">
-              暂无班次信息
+              {t('noDepartures')}
             </p>
             <p className="text-sm text-neutral-500">
-              今日暂无公交班次安排
+              {t('noDeparturesDesc')}
             </p>
           </div>
         </div>
