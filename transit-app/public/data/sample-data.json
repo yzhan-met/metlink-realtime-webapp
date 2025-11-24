@@ -1,0 +1,356 @@
+{
+  "8002": {
+    "farezone": "4",
+    "closed": false,
+    "departures": [
+      {
+        "stop_id": "8002",
+        "service_id": "83",
+        "direction": "inbound",
+        "operator": "NBM",
+        "origin": {
+          "stop_id": "8858",
+          "name": "EastbourneTmns"
+        },
+        "destination": {
+          "stop_id": "5516",
+          "name": "Courtenay Pl"
+        },
+        "delay": "PT0S",
+        "vehicle_id": "5855",
+        "name": "JacksonSt at TePuni",
+        "arrival": {
+          "aimed": "2025-11-19T15:30:00+13:00",
+          "expected": "2025-11-19T15:30:00+13:00"
+        },
+        "departure": {
+          "aimed": "2025-11-19T15:30:00+13:00",
+          "expected": "2025-11-19T15:30:00+13:00"
+        },
+        "status": null,
+        "monitored": true,
+        "wheelchair_accessible": true,
+        "trip_id": "83__1__156__NBM__24__5__24__5_20251116",
+        "trip_headsign": "Courtenay Place"
+      },
+      {
+        "stop_id": "8002",
+        "service_id": "150",
+        "direction": "inbound",
+        "operator": "TZM",
+        "origin": {
+          "stop_id": "8115",
+          "name": "LowerHutt-B"
+        },
+        "destination": {
+          "stop_id": "9001",
+          "name": "Petone"
+        },
+        "delay": "PT2M30S",
+        "vehicle_id": "4855",
+        "name": "JacksonSt at TePuni",
+        "arrival": {
+          "aimed": "2025-11-19T15:35:00+13:00",
+          "expected": "2025-11-19T15:37:30+13:00"
+        },
+        "departure": {
+          "aimed": "2025-11-19T15:35:00+13:00",
+          "expected": "2025-11-19T15:37:30+13:00"
+        },
+        "status": "delayed",
+        "monitored": true,
+        "wheelchair_accessible": true,
+        "trip_id": "150__1__100__TZM__404__5__404__5_20251116",
+        "trip_headsign": "Petone"
+      },
+      {
+        "stop_id": "8002",
+        "service_id": "83",
+        "direction": "inbound",
+        "operator": "NBM",
+        "origin": {
+          "stop_id": "8858",
+          "name": "EastbourneTmns"
+        },
+        "destination": {
+          "stop_id": "5516",
+          "name": "Courtenay Pl"
+        },
+        "delay": "PT0S",
+        "vehicle_id": "5856",
+        "name": "JacksonSt at TePuni",
+        "arrival": {
+          "aimed": "2025-11-19T15:45:00+13:00",
+          "expected": "2025-11-19T15:45:00+13:00"
+        },
+        "departure": {
+          "aimed": "2025-11-19T15:45:00+13:00",
+          "expected": "2025-11-19T15:45:00+13:00"
+        },
+        "status": null,
+        "monitored": true,
+        "wheelchair_accessible": true,
+        "trip_id": "83__1__156__NBM__24__5__24__5_20251116",
+        "trip_headsign": "Courtenay Place"
+      },
+      {
+        "stop_id": "8002",
+        "service_id": "154",
+        "direction": "outbound",
+        "operator": "TZM",
+        "origin": {
+          "stop_id": "9001",
+          "name": "PetoneStn-A"
+        },
+        "destination": {
+          "stop_id": "9001",
+          "name": "Petone"
+        },
+        "delay": "PT1M15S",
+        "vehicle_id": "4856",
+        "name": "JacksonSt at TePuni",
+        "arrival": {
+          "aimed": "2025-11-19T15:50:00+13:00",
+          "expected": "2025-11-19T15:51:15+13:00"
+        },
+        "departure": {
+          "aimed": "2025-11-19T15:50:00+13:00",
+          "expected": "2025-11-19T15:51:15+13:00"
+        },
+        "status": "delayed",
+        "monitored": true,
+        "wheelchair_accessible": true,
+        "trip_id": "154__0__105__TZM__402__6__402__6_20251116",
+        "trip_headsign": "Petone"
+      },
+      {
+        "stop_id": "8002",
+        "service_id": "150",
+        "direction": "inbound",
+        "operator": "TZM",
+        "origin": {
+          "stop_id": "8219",
+          "name": "Kelson-MajorDr at K"
+        },
+        "destination": {
+          "stop_id": "9001",
+          "name": "Petone"
+        },
+        "delay": "PT0S",
+        "vehicle_id": "4857",
+        "name": "JacksonSt at TePuni",
+        "arrival": {
+          "aimed": "2025-11-19T16:05:00+13:00",
+          "expected": "2025-11-19T16:05:00+13:00"
+        },
+        "departure": {
+          "aimed": "2025-11-19T16:05:00+13:00",
+          "expected": "2025-11-19T16:05:00+13:00"
+        },
+        "status": null,
+        "monitored": true,
+        "wheelchair_accessible": true,
+        "trip_id": "150__1__104__TZM__414__3__414__3_20251116",
+        "trip_headsign": "Petone"
+      }
+    ]
+  },
+  "8001": {
+    "farezone": "4",
+    "closed": false,
+    "departures": [
+      {
+        "stop_id": "8001",
+        "service_id": "83",
+        "direction": "inbound",
+        "operator": "NBM",
+        "origin": {
+          "stop_id": "8858",
+          "name": "EastbourneTmns"
+        },
+        "destination": {
+          "stop_id": "5516",
+          "name": "Courtenay Pl"
+        },
+        "delay": "PT0S",
+        "vehicle_id": "5857",
+        "name": "Thorndon Quay",
+        "arrival": {
+          "aimed": "2025-11-19T15:40:00+13:00",
+          "expected": "2025-11-19T15:40:00+13:00"
+        },
+        "departure": {
+          "aimed": "2025-11-19T15:40:00+13:00",
+          "expected": "2025-11-19T15:40:00+13:00"
+        },
+        "status": null,
+        "monitored": true,
+        "wheelchair_accessible": true,
+        "trip_id": "83__1__156__NBM__24__5__24__5_20251116",
+        "trip_headsign": "Courtenay Place"
+      },
+      {
+        "stop_id": "8001",
+        "service_id": "120",
+        "direction": "outbound",
+        "operator": "TZM",
+        "origin": {
+          "stop_id": "5001",
+          "name": "Wellington Station"
+        },
+        "destination": {
+          "stop_id": "5010",
+          "name": "Miramar"
+        },
+        "delay": "PT3M20S",
+        "vehicle_id": "4858",
+        "name": "Thorndon Quay",
+        "arrival": {
+          "aimed": "2025-11-19T15:45:00+13:00",
+          "expected": "2025-11-19T15:48:20+13:00"
+        },
+        "departure": {
+          "aimed": "2025-11-19T15:45:00+13:00",
+          "expected": "2025-11-19T15:48:20+13:00"
+        },
+        "status": "delayed",
+        "monitored": true,
+        "wheelchair_accessible": true,
+        "trip_id": "120__0__105__TZM__402__6__402__6_20251116",
+        "trip_headsign": "Miramar"
+      }
+    ]
+  },
+  "PETO": {
+    "farezone": "4",
+    "closed": false,
+    "departures": [
+      {
+        "stop_id": "PETO",
+        "service_id": "150",
+        "direction": "inbound",
+        "operator": "TZM",
+        "origin": {
+          "stop_id": "8115",
+          "name": "LowerHutt-B"
+        },
+        "destination": {
+          "stop_id": "9001",
+          "name": "Petone"
+        },
+        "delay": "PT1M30S",
+        "vehicle_id": "4855",
+        "name": "Petone Station",
+        "arrival": {
+          "aimed": "2025-11-19T15:25:00+13:00",
+          "expected": "2025-11-19T15:26:30+13:00"
+        },
+        "departure": {
+          "aimed": "2025-11-19T15:25:00+13:00",
+          "expected": "2025-11-19T15:26:30+13:00"
+        },
+        "status": "delayed",
+        "monitored": true,
+        "wheelchair_accessible": true,
+        "trip_id": "150__1__100__TZM__404__5__404__5_20251116",
+        "trip_headsign": "Petone"
+      },
+      {
+        "stop_id": "PETO",
+        "service_id": "154",
+        "direction": "outbound",
+        "operator": "TZM",
+        "origin": {
+          "stop_id": "9001",
+          "name": "PetoneStn-A"
+        },
+        "destination": {
+          "stop_id": "9001",
+          "name": "Petone"
+        },
+        "delay": "PT0S",
+        "vehicle_id": "4856",
+        "name": "Petone Station",
+        "arrival": {
+          "aimed": "2025-11-19T15:40:00+13:00",
+          "expected": "2025-11-19T15:40:00+13:00"
+        },
+        "departure": {
+          "aimed": "2025-11-19T15:40:00+13:00",
+          "expected": "2025-11-19T15:40:00+13:00"
+        },
+        "status": null,
+        "monitored": true,
+        "wheelchair_accessible": true,
+        "trip_id": "154__0__105__TZM__402__6__402__6_20251116",
+        "trip_headsign": "Petone"
+      }
+    ]
+  },
+  "WELL": {
+    "farezone": "1",
+    "closed": false,
+    "departures": [
+      {
+        "stop_id": "WELL",
+        "service_id": "1",
+        "direction": "inbound",
+        "operator": "NBM",
+        "origin": {
+          "stop_id": "1000",
+          "name": "Kilbirnie"
+        },
+        "destination": {
+          "stop_id": "5001",
+          "name": "Wellington Station"
+        },
+        "delay": "PT0S",
+        "vehicle_id": "1001",
+        "name": "Wellington Station",
+        "arrival": {
+          "aimed": "2025-11-19T15:30:00+13:00",
+          "expected": "2025-11-19T15:30:00+13:00"
+        },
+        "departure": {
+          "aimed": "2025-11-19T15:30:00+13:00",
+          "expected": "2025-11-19T15:30:00+13:00"
+        },
+        "status": null,
+        "monitored": true,
+        "wheelchair_accessible": true,
+        "trip_id": "1__1__10__NBM__10__5__10__5_20251116",
+        "trip_headsign": "Wellington Station"
+      },
+      {
+        "stop_id": "WELL",
+        "service_id": "2",
+        "direction": "outbound",
+        "operator": "NBM",
+        "origin": {
+          "stop_id": "5001",
+          "name": "Wellington Station"
+        },
+        "destination": {
+          "stop_id": "1100",
+          "name": "Island Bay"
+        },
+        "delay": "PT2M15S",
+        "vehicle_id": "1002",
+        "name": "Wellington Station",
+        "arrival": {
+          "aimed": "2025-11-19T15:35:00+13:00",
+          "expected": "2025-11-19T15:37:15+13:00"
+        },
+        "departure": {
+          "aimed": "2025-11-19T15:35:00+13:00",
+          "expected": "2025-11-19T15:37:15+13:00"
+        },
+        "status": "delayed",
+        "monitored": true,
+        "wheelchair_accessible": true,
+        "trip_id": "2__0__10__NBM__10__5__10__5_20251116",
+        "trip_headsign": "Island Bay"
+      }
+    ]
+  }
+}

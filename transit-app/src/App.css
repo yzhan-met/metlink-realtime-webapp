@@ -1,0 +1,48 @@
+/* 全局样式 */
+#root {
+  margin: 0 auto;
+}
+
+/* 防止水平滚动 */
+html, body {
+  overflow-x: hidden;
+}
+
+/* 优化移动端触摸体验 */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 动画减少支持 */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 焦点可见性优化 */
+.focus-visible:focus {
+  outline: 2px solid #007AFF;
+  outline-offset: 2px;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E5E5E5;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A3A3A3;
+}

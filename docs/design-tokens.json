@@ -1,0 +1,146 @@
+{
+  "color": {
+    "primary": {
+      "50": { "value": "#E6F0FF", "type": "color" },
+      "100": { "value": "#CCE0FF", "type": "color" },
+      "500": { "value": "#007AFF", "type": "color", "description": "系统蓝主色 - CTA、链接、活动状态" },
+      "600": { "value": "#0066CC", "type": "color" },
+      "900": { "value": "#003D99", "type": "color" }
+    },
+    "neutral": {
+      "50": { "value": "#FAFAFA", "type": "color", "description": "页面背景" },
+      "100": { "value": "#F5F5F5", "type": "color", "description": "卡片表面" },
+      "200": { "value": "#E5E5E5", "type": "color", "description": "边框、分隔线" },
+      "500": { "value": "#A3A3A3", "type": "color", "description": "禁用文本、次要信息" },
+      "700": { "value": "#404040", "type": "color", "description": "次级文本" },
+      "900": { "value": "#171717", "type": "color", "description": "主要文本" }
+    },
+    "success": {
+      "500": { "value": "#34C759", "type": "color", "description": "准点状态（大元素）" },
+      "600": { "value": "#28A745", "type": "color", "description": "准点状态（可访问）" }
+    },
+    "error": {
+      "500": { "value": "#FF3B30", "type": "color", "description": "延迟状态（大元素）" },
+      "600": { "value": "#DC3545", "type": "color", "description": "延迟状态（可访问）" }
+    },
+    "warning": {
+      "500": { "value": "#FF9500", "type": "color", "description": "警告提示" }
+    },
+    "background": {
+      "page": { "value": "{color.neutral.50}", "type": "color" },
+      "card": { "value": "#FFFFFF", "type": "color" },
+      "input": { "value": "#FFFFFF", "type": "color" }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "primary": {
+        "value": "'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif",
+        "type": "fontFamily"
+      },
+      "fallback": {
+        "value": "'Inter', 'Roboto', sans-serif",
+        "type": "fontFamily"
+      }
+    },
+    "fontSize": {
+      "hero": { "value": "48px", "type": "dimension" },
+      "title": { "value": "28px", "type": "dimension" },
+      "subtitle": { "value": "20px", "type": "dimension" },
+      "bodyLarge": { "value": "18px", "type": "dimension" },
+      "body": { "value": "16px", "type": "dimension" },
+      "small": { "value": "14px", "type": "dimension" },
+      "caption": { "value": "12px", "type": "dimension" }
+    },
+    "fontWeight": {
+      "regular": { "value": "400", "type": "number" },
+      "medium": { "value": "500", "type": "number" },
+      "semibold": { "value": "600", "type": "number" },
+      "bold": { "value": "700", "type": "number" }
+    },
+    "lineHeight": {
+      "tight": { "value": "1.2", "type": "number" },
+      "normal": { "value": "1.3", "type": "number" },
+      "relaxed": { "value": "1.4", "type": "number" },
+      "loose": { "value": "1.5", "type": "number" }
+    },
+    "letterSpacing": {
+      "tight": { "value": "-0.02em", "type": "dimension" },
+      "tighter": { "value": "-0.01em", "type": "dimension" },
+      "normal": { "value": "0", "type": "dimension" },
+      "wide": { "value": "0.01em", "type": "dimension" }
+    }
+  },
+  "spacing": {
+    "xs": { "value": "8px", "type": "dimension" },
+    "sm": { "value": "12px", "type": "dimension" },
+    "md": { "value": "16px", "type": "dimension" },
+    "lg": { "value": "24px", "type": "dimension" },
+    "xl": { "value": "32px", "type": "dimension" },
+    "2xl": { "value": "48px", "type": "dimension" },
+    "3xl": { "value": "64px", "type": "dimension" },
+    "4xl": { "value": "96px", "type": "dimension" }
+  },
+  "borderRadius": {
+    "sm": { "value": "8px", "type": "dimension" },
+    "md": { "value": "12px", "type": "dimension" },
+    "lg": { "value": "16px", "type": "dimension" },
+    "xl": { "value": "24px", "type": "dimension" },
+    "full": { "value": "9999px", "type": "dimension" }
+  },
+  "boxShadow": {
+    "card": {
+      "value": "0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06)",
+      "type": "shadow",
+      "description": "卡片静态阴影"
+    },
+    "cardHover": {
+      "value": "0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05)",
+      "type": "shadow",
+      "description": "卡片悬停阴影"
+    },
+    "inputFocus": {
+      "value": "0 0 0 4px rgba(0, 122, 255, 0.1)",
+      "type": "shadow",
+      "description": "输入框焦点环"
+    }
+  },
+  "animation": {
+    "duration": {
+      "fast": { "value": "200ms", "type": "duration" },
+      "normal": { "value": "250ms", "type": "duration" },
+      "slow": { "value": "300ms", "type": "duration" }
+    },
+    "easing": {
+      "easeOut": { "value": "ease-out", "type": "cubicBezier" },
+      "easeInOut": { "value": "ease-in-out", "type": "cubicBezier" }
+    }
+  },
+  "size": {
+    "button": {
+      "height": { "value": "48px", "type": "dimension" },
+      "heightSmall": { "value": "40px", "type": "dimension" }
+    },
+    "input": {
+      "height": { "value": "48px", "type": "dimension" }
+    },
+    "header": {
+      "height": { "value": "64px", "type": "dimension" },
+      "heightMobile": { "value": "56px", "type": "dimension" }
+    },
+    "icon": {
+      "small": { "value": "16px", "type": "dimension" },
+      "medium": { "value": "20px", "type": "dimension" },
+      "large": { "value": "24px", "type": "dimension" },
+      "xlarge": { "value": "64px", "type": "dimension" }
+    },
+    "touch": {
+      "minimum": { "value": "44px", "type": "dimension", "description": "Apple HIG最小触控区域" }
+    }
+  },
+  "breakpoint": {
+    "mobile": { "value": "768px", "type": "dimension" },
+    "tablet": { "value": "1024px", "type": "dimension" },
+    "desktop": { "value": "1280px", "type": "dimension" }
+  }
+}
